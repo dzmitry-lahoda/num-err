@@ -22,6 +22,7 @@ alloc = []
 
 parity-scale-codec3 = ["dep:parity-scale-codec3"]
 
+floating = []
 
 borsh1 = ["dep:borsh1"]
 borsh1_unstable__schema = ["borsh1/unstable__schema", "borsh1", "alloc"]

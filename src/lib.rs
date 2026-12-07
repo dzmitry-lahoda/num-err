@@ -14,11 +14,33 @@ impl core::fmt::Display for MathError {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Copy)]
+#[repr(u8)]
 pub enum MathErrors {
-    InvalidInput,
-    Overflow,
-    Underflow,
-    DivisionByZero,
+    InvalidInput = 0,
+    Overflow = 1,
+    Underflow = 2,
+    DivisionByZero = 3,
+}
+
+/// For divisor cannot be zero
+#[derive(Debug, Clone, PartialEq, Eq, Copy)]
+#[repr(u8)]
+pub enum NonZeroMathErrors {
+    InvalidInput = 0,
+    Overflow = 1,
+    Underflow = 2,
+}
+
+#[cfg(feature =  "floating")]
+#[derive(Debug, Clone, PartialEq, Eq, Copy)]
+#[repr(u8)]
+/// Errors from floating-point operations that require finite inputs and results.
+pub enum FloatingMathErrors {
+    /// An input was `NaN`, posit ive infinity, or negative infinity.
+    NonFiniteInput,
+    /// Finite inputs produced `NaN` or infinity.
+    /// For example, `f64::MAX * 2.0` produces positive infinity.
+    NonFiniteResult,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -59,6 +81,16 @@ impl core::fmt::Display for MathErrorsDivisionByZero {
 impl From<MathErrorsInvalidInput> for MathError {
     fn from(_: MathErrorsInvalidInput) -> Self {
         MathError
+    }
+}
+
+impl From<NonZeroMathErrors> for MathErrors {
+    fn from(error: NonZeroMathErrors) -> Self {
+        match error {
+            NonZeroMathErrors::InvalidInput => Self::InvalidInput,
+            NonZeroMathErrors::Overflow => Self::Overflow,
+            NonZeroMathErrors::Underflow => Self::Underflow,
+        }
     }
 }
 
